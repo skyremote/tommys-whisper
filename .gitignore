@@ -1,0 +1,25 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+env/
+
+# Build artefacts
+build/*/
+dist/
+installer/
+*.spec.bak
+
+# Generated icon (built in CI by assets/make_icon.py)
+assets/icon.ico
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# App runtime data (should never be in the repo anyway)
+*.log

@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Tommy's Whisper</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-mark">TW</div>
+        <div class="brand-name">Tommy's&nbsp;Whisper</div>
+      </div>
+
+      <nav class="nav" id="nav">
+        <button class="nav-item active" data-view="home">
+          <span class="nav-ico" data-ico="home"></span> Home
+        </button>
+        <button class="nav-item" data-view="personalization">
+          <span class="nav-ico" data-ico="spark"></span> Personalization
+        </button>
+        <button class="nav-item" data-view="dictionary">
+          <span class="nav-ico" data-ico="book"></span> Dictionary
+        </button>
+        <button class="nav-item" data-view="snippets">
+          <span class="nav-ico" data-ico="snippet"></span> Snippets
+        </button>
+        <button class="nav-item" data-view="settings">
+          <span class="nav-ico" data-ico="gear"></span> Settings
+        </button>
+      </nav>
+
+      <div class="sidebar-foot">
+        <button class="theme-toggle" id="themeToggle" title="Toggle light / dark">
+          <span class="theme-ico" data-ico="moon"></span>
+          <span id="themeLabel">Dark</span>
+        </button>
+        <div class="user">
+          <div class="avatar" id="avatar">TW</div>
+          <div class="user-name" id="userName">Tommy</div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main -->
+    <main class="main">
+      <header class="topbar">
+        <div class="status">
+          <span class="dot" id="statusDot"></span>
+          <span id="statusText">Ready</span>
+        </div>
+        <div class="topbar-controls">
+          <label class="field-inline">
+            <span>Profile</span>
+            <select id="profileSelect"></select>
+          </label>
+          <div class="seg" id="modeSeg">
+            <button data-mode="toggle" class="active">Toggle</button>
+            <button data-mode="push">Push&#8209;to&#8209;talk</button>
+          </div>
+          <button class="record-btn" id="recordBtn">
+            <span class="rec-ico" data-ico="mic"></span>
+            <span id="recordLabel">Dictate</span>
+          </button>
+        </div>
+      </header>
+
+      <section class="view" id="view-home"></section>
+      <section class="view hidden" id="view-personalization"></section>
+      <section class="view hidden" id="view-dictionary"></section>
+      <section class="view hidden" id="view-snippets"></section>
+      <section class="view hidden" id="view-settings"></section>
+    </main>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="icons.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,49 @@
+# agents.toml — machine-readable project guide for coding agents (Codex et al.)
+# Companion to AGENTS.md / CLAUDE.md.
+
+[project]
+name = "Tommy's Whisper"
+description = "Local-first Windows dictation app: hotkey -> local GPU transcription (faster-whisper/CUDA) -> optional LLM rewrite -> paste + clipboard. WebView2 dashboard, tray app, starts on login."
+language = "python"
+package = "tommys_whisper"
+platform = "windows"
+license = "MIT"
+style = { english = "british", emojis = false }
+
+[setup]
+install = "python -m pip install -r requirements.txt"
+run = "python -m tommys_whisper"
+run_hidden = "python -m tommys_whisper --hidden"
+
+[build]
+icon = "python assets/make_icon.py"
+app = "pyinstaller build/tommys_whisper.spec --noconfirm"
+installer = "ISCC.exe build/installer.iss"
+output = "installer/TommysWhisper-Setup.exe"
+ci = ".github/workflows/build.yml"
+
+[checks]
+compile = "python -m compileall tommys_whisper"
+smoke = "config load + format_text.local_clean + post_process.apply + stats.compute must pass (see CI smoke job)"
+portability = "must import on macOS/Linux; guard Windows-only calls with os.name == 'nt'"
+
+[rules]
+offline_first = "Works with no network and no API keys; cloud is opt-in and degrades gracefully."
+never_lose_dictation = "Formatting/LLM/network errors fall back to the locally-cleaned transcript."
+anthropic_is_formatting_only = "Claude has no speech-to-text API; never wire it to audio."
+no_telemetry = "Nothing leaves the machine except the user's own configured API calls."
+
+[architecture]
+entry = "app.py"
+pipeline = "controller.py"
+transcription = "transcribe.py (LocalEngine = faster-whisper/CUDA, OpenAIEngine = cloud)"
+formatting = "format_text.py (local clean + OpenAI/Anthropic rewrite)"
+post_process = "post_process.py (dictionary + snippets)"
+hotkeys = "hotkeys.py (push-to-talk and toggle)"
+history = "history.py (per-clip WAV+JSON, re-transcribe source)"
+ui = "tommys_whisper/webui/ (vanilla HTML/CSS/JS) + dashboard.Api bridge"
+packaging_risk = "build/tommys_whisper.spec + cuda_setup.py (native DLLs: ctranslate2, onnxruntime, webview2/pythonnet, CUDA wheels)"
+
+[ui_contract]
+note = "app.js calls window.pywebview.api.<method>() which maps 1:1 to dashboard.Api methods."
+adding_action = "Add the Api method AND the app.js call AND a MOCK entry for browser preview."
